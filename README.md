@@ -36,9 +36,9 @@ I served as **project manager, database administrator, and lead developer with a
 
 ### Frighton University SIS
 
-An in-progress collaborative student information system covering student portal workflows and administrative account management.
+A completed collaborative student information system covering student self-service, administrative account management, and integration with the university Library Management System.
 
-My contributions include authenticated student APIs, admin account lifecycle workflows, database migrations, and audit logging. The project separates student records from administrative account responsibilities.
+My contributions include student portal and admin workflows, profile and password APIs, generated student numbers, photo uploads, invitation delivery, database migrations, and audit logging. I also implemented the SIS Library gateway, reservation workflows, and library-debt synchronization. The project keeps academic and cashier records read-only and separates SIS identity and eligibility from LMS library operations.
 
 **Technologies:** TypeScript, React, Express, Supabase, PostgreSQL
 

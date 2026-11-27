@@ -1,4 +1,21 @@
-# Project content review — 2026-10-30
+# Project content review
+
+## SIS completion review — 2026-11-22
+
+The owner confirmed that Frighton University SIS is completed. Updated its project card, case study, selected activity, and portfolio README to reflect completion and the expanded implementation, while retaining the collaborative academic context.
+
+Reviewed the public GitHub README, current profile routes, Library operations runbook, and authored commit details through the unauthenticated GitHub API:
+
+- [Student record views](https://github.com/PhonsekalLaure/frighton-university-sis/commit/acf5fde7f7633effe16d2dea7fec6b4c0d631a3b), authored by PhonsekalLaure on 2026-11-17.
+- [Student profile backend](https://github.com/PhonsekalLaure/frighton-university-sis/commit/ac70ee945727809d9aca715d3a540fe0cba06423), authored on 2026-11-14: profile reads, password changes, identity checks, request limits, and tests.
+- [Student administration](https://github.com/PhonsekalLaure/frighton-university-sis/commit/f71436b47b8fa512aecf771ddb949f76b2a749a0), authored on 2026-11-13: student numbering, photo uploads, and invitation delivery.
+- [Library self-service](https://github.com/PhonsekalLaure/frighton-university-sis/commit/c023fbafc6bbf2701f136c68d92650a3ca33ea37), authored on 2026-11-08: the SIS gateway, reservation lifecycle, versioned debt synchronization, and integration tests.
+
+The [current repository README](https://github.com/PhonsekalLaure/frighton-university-sis#readme) supports the student dashboard, schedule, transcript/GPA, cashier statements and receipts, holds, administrator directory, student records, account lifecycle, and audit-history features. The [Library runbook](https://github.com/PhonsekalLaure/frighton-university-sis/blob/main/docs/library-self-service-operations.md) documents implementation and local activation; it distinguishes these from public deployment. No live application URL or email-delivery claim was added. Profile frontend work by another contributor is represented as a project feature, while the individual contribution is limited to the authored backend.
+
+The historical review below records the earlier evidence. Its pending Library-integration assessment predates the implemented SIS Library gateway verified above; the separate LMS portfolio entry remains a draft.
+
+## Initial project review — 2026-10-30
 
 Reviewed public source, repository manifests, authored commit history, selected PR diffs, and PR merge metadata with authenticated GitHub CLI. Only public repositories were considered for inclusion. GitHub authentication is used during review; the portfolio never receives the CLI token or calls the GitHub API at runtime.
 
