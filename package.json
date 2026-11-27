@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test",
+    "test:credly": "node --experimental-strip-types --test unit/credly.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "audit:lighthouse": "lighthouse http://127.0.0.1:3100 --chrome-flags=\"--headless=new\" --only-categories=performance,accessibility,best-practices,seo --output=html --output=json --output-path=.verification/lighthouse --quiet"

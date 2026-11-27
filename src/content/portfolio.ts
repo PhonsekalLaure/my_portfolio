@@ -3,6 +3,7 @@ import { profile } from "./profile";
 import { projects } from "./projects";
 import { skills } from "./skills";
 import { certifications } from "./certifications";
+import { getSyncedCertifications } from "./credly";
 import type { Certification, PortfolioLink } from "./types";
 
 export type {
@@ -31,8 +32,8 @@ export function getPublishedProject(slug: string) {
 export function getPublishedSkills() {
   return portfolio.skills.filter((item) => item.publication === "published");
 }
-export function getPublishedCertifications(): Certification[] {
-  return portfolio.certifications
+export async function getPublishedCertifications(): Promise<Certification[]> {
+  return (await getSyncedCertifications())
     .filter((item) => item.publication === "published")
     .sort((a, b) =>
       (b.issuedOn ?? b.year ?? "").localeCompare(a.issuedOn ?? a.year ?? ""),

@@ -4,6 +4,49 @@ import type { Certification } from "./types";
 export const certifications: Certification[] = [
   {
     publication: "published",
+    name: "Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)",
+    badgeImage:
+      "https://images.credly.com/images/fb647b84-b5ee-44fc-979f-24dd67bf6703/image.png",
+    issuer: "Cisco",
+    year: "2026",
+    issuedOn: "2026-11-27",
+    kind: "Certification",
+    expiresOn: "2031-11-27",
+    verificationUrl:
+      "https://www.credly.com/badges/e958599c-11ff-4ebe-a748-bc55f464c03c/public_url",
+    evidence: {
+      note: "Verified accepted, public CCST Cybersecurity certification issued to Ronn Saimund Rosarito by Cisco. Credly leaves the category empty; this curated classification preserves its certification status during sync.",
+      verifiedOn: "2026-11-27",
+      references: [
+        "https://www.credly.com/badges/e958599c-11ff-4ebe-a748-bc55f464c03c/public_url",
+        "https://www.credly.com/org/cisco/badge/cisco-certified-support-technician-cybersecurity-cc.3",
+      ],
+    },
+  },
+  {
+    publication: "published",
+    name: "Network Security Support Technician",
+    badgeImage:
+      "https://images.credly.com/images/25a0a5f5-56db-4560-8549-14889b105db2/image.png",
+    issuer: "Certiport, a Pearson VUE business",
+    year: "2026",
+    issuedOn: "2026-11-26",
+    kind: "Supplementary credential",
+    expiresOn: "2031-11-26",
+    verificationUrl:
+      "https://www.credly.com/badges/00035708-3bcf-4197-ac92-a4012a4fa11e/public_url",
+    evidence: {
+      note: "Verified accepted, public supplementary credential issued to Ronn Saimund Rosarito by Certiport. Its earning criteria require both CCST Networking and CCST Cybersecurity; it does not represent another exam or a course completion. Issue and expiry dates match Credly's date fields.",
+      verifiedOn: "2026-11-27",
+      references: [
+        "https://www.credly.com/badges/00035708-3bcf-4197-ac92-a4012a4fa11e/public_url",
+        "https://www.credly.com/org/certiport/badge/network-security-support-technician",
+        "https://store.certiport.com/ccst-single-exam-voucher/p/12008170",
+      ],
+    },
+  },
+  {
+    publication: "published",
     name: "IT Specialist - Python",
     badgeImage: "/assets/credentials/it-specialist-python.png",
     issuer: "Certiport, a Pearson VUE business",

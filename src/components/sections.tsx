@@ -280,13 +280,13 @@ export function Certifications({
       <SectionHeading
         eyebrow="Continued learning"
         title="Certifications & training"
-        description="Professional certifications and completed courses, with public credential records."
+        description="Certifications, supplementary credentials, and completed courses, with public credential records."
       />
       {credentials.length > 0 && (
         <div className="certification-grid">
           {credentials.map((certificate) => (
             <CertificationCard
-              key={certificate.name}
+              key={certificate.verificationUrl ?? certificate.name}
               certificate={certificate}
             />
           ))}
@@ -302,7 +302,7 @@ export function Certifications({
           <div className="certification-grid training-grid">
             {courses.map((certificate) => (
               <CertificationCard
-                key={certificate.name}
+                key={certificate.verificationUrl ?? certificate.name}
                 certificate={certificate}
               />
             ))}

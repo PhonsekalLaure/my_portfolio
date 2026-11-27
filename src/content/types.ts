@@ -82,7 +82,7 @@ export type Certification = Publishable & {
   issuedOn?: string;
   badgeImage?: string;
   verificationUrl?: string;
-  kind?: "Certification" | "Course completion";
+  kind?: "Certification" | "Supplementary credential" | "Course completion";
   expiresOn?: string;
 };
 

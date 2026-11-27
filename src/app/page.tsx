@@ -22,10 +22,13 @@ export const metadata: Metadata = getSiteUrl()
   ? { alternates: { canonical: "/" } }
   : {};
 
-export default function Home() {
+// Refresh the rendered homepage alongside its six-hour Credly data cache.
+export const revalidate = 21600;
+
+export default async function Home() {
   const projects = getPublishedProjects();
   const skills = getPublishedSkills();
-  const certifications = getPublishedCertifications();
+  const certifications = await getPublishedCertifications();
   return (
     <main id="main-content">
       <ScrollReveal>

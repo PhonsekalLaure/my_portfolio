@@ -1,6 +1,6 @@
 # Credential artwork
 
-Original badge images retrieved on 2026-10-31 from the `image.id` field of each credential's public Credly Open Badges class. The badge-class endpoints and public verification pages are recorded in `src/content/certifications.ts`. Files are stored under `public/assets/credentials/` and rendered through `next/image`; the page makes no runtime requests to Credly for artwork.
+Original badge images retrieved on 2026-10-31 from the `image.id` field of each credential's public Credly Open Badges class. The badge-class endpoints and public verification pages are recorded in `src/content/certifications.ts`. Files are stored under `public/assets/credentials/` and rendered through `next/image`. Existing cards retain these local images; newly synced Credly badges use remote artwork through the Next.js image optimizer. See [Automatic Credly sync](credly-sync.md).
 
 The artwork is preserved without cropping or recoloring. A white frame keeps transparent badges readable in both themes. Credential names, issuers, and categories are shown separately as accessible text.
 

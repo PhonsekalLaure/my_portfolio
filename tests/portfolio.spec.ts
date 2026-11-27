@@ -197,7 +197,7 @@ test("supplied profile links, credentials, and resume are usable", async ({
   for (const kind of await page
     .locator("#certifications > .certification-grid .credential-kind")
     .all()) {
-    await expect(kind).toHaveText("Certification");
+    await expect(kind).toHaveText(/^(Certification|Supplementary credential)$/);
   }
   await courses.locator("summary").focus();
   await page.keyboard.press("Enter");
@@ -207,21 +207,29 @@ test("supplied profile links, credentials, and resume are usable", async ({
   await page.keyboard.press("Enter");
   const certificates = page.locator("#certifications article");
   expect(await certificates.count()).toBeGreaterThanOrEqual(8);
-  await expect(
-    page.locator("#certifications > .certification-grid h3"),
-  ).toHaveText([
-    "Gemini Certification for Students (K12)",
-    "PMI Project Management Ready™",
-    "IT Specialist - Python",
-    "Cisco Certified Support Technician Networking (CCST Networking) - Lifetime",
-    "IT Specialist - Databases",
-  ]);
-  await expect(courses.locator("h3")).toHaveText([
-    "DevNet Associate",
-    "CCNA: Enterprise Networking, Security, and Automation",
-    "CCNA: Switching, Routing, and Wireless Essentials",
-    "CCNA: Introduction to Networks",
-  ]);
+  expect(
+    await page
+      .locator("#certifications > .certification-grid h3")
+      .allTextContents(),
+  ).toEqual(
+    expect.arrayContaining([
+      "Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)",
+      "Network Security Support Technician",
+      "Gemini Certification for Students (K12)",
+      "PMI Project Management Ready™",
+      "IT Specialist - Python",
+      "Cisco Certified Support Technician Networking (CCST Networking) - Lifetime",
+      "IT Specialist - Databases",
+    ]),
+  );
+  expect(await courses.locator("h3").allTextContents()).toEqual(
+    expect.arrayContaining([
+      "DevNet Associate",
+      "CCNA: Enterprise Networking, Security, and Automation",
+      "CCNA: Switching, Routing, and Wireless Essentials",
+      "CCNA: Introduction to Networks",
+    ]),
+  );
   for (const card of await certificates.all()) {
     const badge = card.locator(".certificate-badge img");
     await badge.scrollIntoViewIfNeeded();
@@ -232,9 +240,12 @@ test("supplied profile links, credentials, and resume are usable", async ({
         ),
       )
       .toBe(true);
-    await expect(badge).toHaveAttribute("src", /assets%2Fcredentials%2F/);
+    await expect(badge).toHaveAttribute(
+      "src",
+      /assets%2Fcredentials%2F|images\.credly\.com%2Fimages%2F/,
+    );
     await expect(card.locator(".credential-kind")).toHaveText(
-      /^(Certification|Course completion)$/,
+      /^(Certification|Supplementary credential|Course completion)$/,
     );
     await expect(
       card.getByRole("link", { name: "Verify credential" }),
@@ -257,6 +268,38 @@ test("supplied profile links, credentials, and resume are usable", async ({
     "href",
     "https://edu.exceedlms.com/student/award/6qZGDzyPaYDvDfEFpSovvsew",
   );
+  const mainCredentials = page.locator(
+    "#certifications > .certification-grid article",
+  );
+  for (const credential of [
+    {
+      name: "Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)",
+      kind: "Certification",
+      issuer: "Cisco · 2026",
+      expiry: "Valid until Nov 27, 2031",
+      url: "https://www.credly.com/badges/e958599c-11ff-4ebe-a748-bc55f464c03c/public_url",
+    },
+    {
+      name: "Network Security Support Technician",
+      kind: "Supplementary credential",
+      issuer: "Certiport, a Pearson VUE business · 2026",
+      expiry: "Valid until Nov 26, 2031",
+      url: "https://www.credly.com/badges/00035708-3bcf-4197-ac92-a4012a4fa11e/public_url",
+    },
+  ]) {
+    const heading = page.getByRole("heading", {
+      name: credential.name,
+      exact: true,
+    });
+    const card = mainCredentials.filter({ has: heading });
+    await expect(certificates.filter({ has: heading })).toHaveCount(1);
+    await expect(card.locator(".credential-kind")).toHaveText(credential.kind);
+    await expect(card).toContainText(credential.issuer);
+    await expect(card).toContainText(credential.expiry);
+    await expect(
+      card.getByRole("link", { name: "Verify credential" }),
+    ).toHaveAttribute("href", credential.url);
+  }
   const devnet = certificates.filter({
     has: page.getByRole("heading", { name: "DevNet Associate", exact: true }),
   });
@@ -265,7 +308,8 @@ test("supplied profile links, credentials, and resume are usable", async ({
   );
   const ccst = certificates.filter({
     has: page.getByRole("heading", {
-      name: /Cisco Certified Support Technician/,
+      name: "Cisco Certified Support Technician Networking (CCST Networking) - Lifetime",
+      exact: true,
     }),
   });
   await expect(ccst.locator(".credential-kind")).toHaveText("Certification");
